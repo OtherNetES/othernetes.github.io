@@ -8,8 +8,9 @@ on:
         description: Sistema para publicar la web
         type: choice
         required: true
-        default: windows-latest
+        default: ubuntu-slim
         options:
+          - ubuntu-slim
           - windows-latest
           - ubuntu-latest
           - ubuntu-24.04-arm
@@ -22,7 +23,8 @@ concurrency:
 jobs:
   publicar:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || 'windows-latest' }}
+    # El sitio ya está compilado. El contenedor solo necesita copiar y empaquetar los archivos.
+    runs-on: ${{ inputs.runner == 'windows-latest' && 'windows-latest' || inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || 'ubuntu-slim' }}
     timeout-minutes: 8
     permissions:
       contents: read
