@@ -1,5 +1,14 @@
 @font-face{font-family:Anton;src:url(../media/anton.woff2);font-display:swap}@font-face{font-family:Manrope;src:url(../media/manrope.woff2);font-weight:200 800;font-display:swap}
-*{box-sizing:border-box}body{margin:0;color:#fff;background:#090919;font:500 17px/1.6 Manrope,sans-serif}
+.pricing{border-top:1px solid #fff3;padding:65px 0}
+.pricing h2,.pricing h3{margin:12px 0;font:400 clamp(2.5rem,5vw,5rem)/1.1 Anton,sans-serif;text-transform:uppercase}
+.pricing h3{font-size:clamp(2rem,4vw,3.8rem)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px 0 16px}
+.offers article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,3vw,42px);border:1px solid #ffffff36;border-radius:20px;background:linear-gradient(130deg,#301726,#100f20 74%)}
+.offers article+article{background:linear-gradient(130deg,#17263e,#100f20 74%)}
+.offers p{margin:0 0 10px}.offers strong{font-size:1.75rem;color:#fff}.offers a{display:block;color:#ffad92;margin-top:auto;padding-top:20px}
+.offers article+article :is(.label,a){color:#acd3ff}.note{font-size:.87rem;max-width:none}
+@media(max-width:750px){.offers{grid-template-columns:100%}.pricing{padding:42px 0}.offers .label{font-size:.68rem}}
+header .toPlans{font-size:.97rem;letter-spacing:0}*{box-sizing:border-box}body{margin:0;color:#fff;background:#090919;font:500 17px/1.6 Manrope,sans-serif}
 body:before{content:'';position:absolute;inset:0;z-index:-1;height:86vh;background:linear-gradient(0deg,#090919,transparent 37%),linear-gradient(90deg,#090919f5,#090919ad 45%,transparent 80%),url(../media/horizonte.webp) 72% 50%/cover}
 main{width:min(87%,1320px);margin:auto}header,.links,footer,header a{display:flex;align-items:center;gap:14px}header,footer{justify-content:space-between}header{padding:24px 0}header a{font-size:1.55rem;font-weight:800;letter-spacing:-.06em}svg{width:44px;color:#ff6659}
 a{color:inherit;text-decoration:none;font-weight:750}a:focus-visible{outline:2px solid #ffc99b}a:hover{text-decoration:underline}small,.label{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem}.label{color:#ffb48f}
