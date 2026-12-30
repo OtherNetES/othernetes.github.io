@@ -1,7 +1,8 @@
 // Personaliza los textos desde maintenance.json sin editar esta página.
 (async function () {
+    if (location.protocol==='file:') return;
     try {
-        const respuesta = await fetch("./maintenance.json?ts=" + Date.now(), {
+        const respuesta = await fetch("../datos/maintenance.json?ts=" + Date.now(), {
             cache: "no-store"
         });
         if (!respuesta.ok) return;

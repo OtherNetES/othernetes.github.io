@@ -1,7 +1,8 @@
 // Para activarlo, cambiar "enabled" a true en maintenance.json.
 // Para desactivarlo, vuelve a cambiarlo a false.
 (async function () {
-    const paginaMantenimiento = "mantenimiento.html";
+    const paginaMantenimiento = "paginas/mantenimiento.html";
+    if (location.protocol==="file:") return;
 
     if (window.location.pathname.endsWith("/" + paginaMantenimiento) ||
         window.location.pathname === paginaMantenimiento) {
@@ -9,7 +10,7 @@
     }
 
     try {
-        const respuesta = await fetch("./maintenance.json?ts=" + Date.now(), {
+        const respuesta = await fetch("./datos/maintenance.json?ts=" + Date.now(), {
             cache: "no-store"
         });
 
