@@ -3,15 +3,26 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Sistema para publicar la web
+        type: choice
+        required: true
+        default: windows-latest
+        options:
+          - windows-latest
+          - ubuntu-latest
+          - ubuntu-24.04-arm
 permissions:
   contents: read
 concurrency:
-  group: respaldo-pages
-  cancel-in-progress: false
+  group: respaldo-pages-main
+  cancel-in-progress: true
 
 jobs:
   publicar:
-    runs-on: ubuntu-24.04-arm
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ inputs.runner == 'ubuntu-latest' && 'ubuntu-latest' || inputs.runner == 'ubuntu-24.04-arm' && 'ubuntu-24.04-arm' || 'windows-latest' }}
     timeout-minutes: 8
     permissions:
       contents: read
@@ -25,6 +36,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Preparar solo el sitio estático
+        shell: bash
         run: |
           set -eu
           mkdir _site
